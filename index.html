@@ -1,23 +1,9 @@
 ---
 layout: default
-title: Home
+title: Chizoba Obasi — Writing & Projects
+description: Notes, experiments, and projects exploring machine learning, deep learning, reinforcement learning, and language models.
 ---
-
-<div class="posts-page">
-  <h1 class="header-matched-heading">
-        Latest Blog Posts
-  </h1>
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-date">
-          {{ post.date | date: "%b %-d, %Y" }} •
-          {% include reading-time.html content=post.content %}
-        </span>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        <br>
-        {{ post.excerpt | truncatewords: 50 | markdownify }}
-      </li>
-    {% endfor %}
-  </ul>
-</div>
+<section class="intro"><div class="eyebrow"><span class="status-dot"></span> NOTES FROM BUILDING IN PUBLIC</div><h1>Chizoba Obasi<span class="name-period">.</span></h1><p class="intro-description">Exploring deep learning.<br>One idea, experiment, and project at a time.</p><div class="intro-bottom"><p>ML / DL / RL / LLMs</p><a href="https://github.com/chizkidd" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.kaggle.com/chizkidd" target="_blank" rel="noopener noreferrer">Kaggle ↗</a></div></section>
+<section class="writing-section"><div class="section-heading"><h2>Recent writing<span class="section-number">01</span></h2><a href="{{ '/posts/' | relative_url }}">All writing →</a></div><div class="writing-list">{% for post in site.posts limit:4 %}{% include post-preview.html post=post %}{% endfor %}</div></section>
+<section class="projects-section"><div class="section-heading"><h2>Selected projects<span class="section-number">02</span></h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>{% include project-showcase.html %}</section>
+<section class="about-strip"><h2>Learning by building.</h2><p>Technical notes, interactive explorations, and practical tools. A collection of the things I'm working through and working on.</p><a href="{{ '/about/' | relative_url }}">More about me →</a></section>
