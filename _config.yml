@@ -23,6 +23,7 @@ google_analytics: G-WFFQCFF6S8
 exclude:
   - scripts/
   - README.md
+  - about.md
 markdown: kramdown
 permalink: pretty
 
