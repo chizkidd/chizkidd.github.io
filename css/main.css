@@ -695,26 +695,6 @@ html[data-theme="dark"] .highlight .vi { color: #79c0ff; }
    Home & Section Layout
 ========================= */
 
-.home-intro {
-  padding: 8px 0 22px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
-}
-
-.home-intro p {
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--text-body);
-  margin: 0 0 12px;
-}
-
-.home-intro-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 14px;
-}
-
 .home-section {
   margin-bottom: 36px;
 }
