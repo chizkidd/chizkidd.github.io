@@ -14,7 +14,7 @@ includelink: true
         <circle cx="10" cy="10" r="6"></circle>
         <path d="m15 15 5 5"></path>
       </svg>
-      <input id="writing-search" type="search" placeholder="Search posts…" aria-label="Search posts">
+      <input id="writing-search" type="search" placeholder="Search posts…" aria-label="Search posts" data-search-url="{{ '/search.json' | relative_url }}">
     </label>
     <span id="result-count" role="status" aria-live="polite">{{ site.posts.size }} posts</span>
   </div>

@@ -852,6 +852,18 @@ html[data-theme="dark"] .highlight .vi { color: #79c0ff; }
 }
 #reset-search:hover { text-decoration: underline; }
 
+mark.search-mark {
+  background: #fef08a;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+html[data-theme="dark"] mark.search-mark {
+  background: #5c4b13;
+  color: var(--text);
+}
+
 /* =========================
    Featured Project Showcase
 ========================= */
