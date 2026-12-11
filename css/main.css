@@ -1155,6 +1155,53 @@ html[data-theme="dark"] mark.search-mark {
   white-space: nowrap;
 }
 
+.post-content img.zoomable-img {
+  cursor: zoom-in;
+}
+
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 20, 27, 0.85);
+  cursor: zoom-out;
+}
+
+.img-lightbox img {
+  max-width: min(94vw, 1280px);
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  background: var(--bg-content);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  cursor: default;
+}
+
+.img-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.img-lightbox-close:hover {
+  background: var(--btn-hover);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
