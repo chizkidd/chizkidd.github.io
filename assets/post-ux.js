@@ -101,4 +101,67 @@
     anchor.setAttribute('aria-label', 'Link to section ' + (h.textContent || '').trim());
     h.appendChild(anchor);
   });
+
+  // 6. Lightweight click-to-zoom image lightbox
+  var imgs = Array.prototype.slice.call(content.querySelectorAll('img'));
+  if (imgs.length) {
+    var overlay = null;
+    var prevFocus = null;
+
+    function closeLightbox() {
+      if (!overlay) return;
+      overlay.remove();
+      overlay = null;
+      document.body.style.overflow = '';
+      if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+      prevFocus = null;
+    }
+
+    function openLightbox(img) {
+      closeLightbox();
+      prevFocus = document.activeElement;
+      overlay = document.createElement('div');
+      overlay.className = 'img-lightbox';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', img.alt || 'Zoomed image');
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'img-lightbox-close';
+      closeBtn.setAttribute('aria-label', 'Close image preview');
+      closeBtn.textContent = '×';
+
+      var zoomed = document.createElement('img');
+      zoomed.src = img.currentSrc || img.src;
+      zoomed.alt = img.alt || '';
+
+      overlay.appendChild(closeBtn);
+      overlay.appendChild(zoomed);
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay || e.target === closeBtn) closeLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay) closeLightbox();
+    });
+
+    imgs.forEach(function (img) {
+      if (img.closest('a')) return;
+      img.classList.add('zoomable-img');
+      img.setAttribute('tabindex', '0');
+      img.addEventListener('click', function () { openLightbox(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+  }
 })();

@@ -1,7 +1,70 @@
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ 
-    startOnLoad: true,
-    theme: 'default'
-  });
+
+  const nodes = Array.from(document.querySelectorAll('.mermaid'));
+  if (nodes.length) {
+    nodes.forEach((el) => {
+      if (!el.dataset.mermaidSrc) el.dataset.mermaidSrc = el.innerHTML;
+    });
+
+    const getMermaidTheme = () =>
+      document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default';
+
+    function fixContrastInDarkMode() {
+      if (getMermaidTheme() !== 'dark') return;
+      nodes.forEach((container) => {
+        container.querySelectorAll('.node').forEach((node) => {
+          const shape = node.querySelector('rect, polygon, circle, ellipse, path');
+          if (!shape) return;
+          const fill = getComputedStyle(shape).fill;
+          const m = fill && fill.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (!m) return;
+          const lum = (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
+          if (lum > 0.45) {
+            node.querySelectorAll('.nodeLabel, text, tspan, span, p, div').forEach((txt) => {
+              txt.style.color = '#17202c';
+              txt.style.fill = '#17202c';
+            });
+          }
+        });
+      });
+    }
+
+    let renderToken = 0;
+    async function renderDiagrams() {
+      const token = ++renderToken;
+      const theme = getMermaidTheme();
+
+      nodes.forEach((el) => {
+        const h = el.getBoundingClientRect().height;
+        if (h > 0) el.style.minHeight = h + 'px';
+        el.removeAttribute('data-processed');
+        el.innerHTML = el.dataset.mermaidSrc;
+      });
+
+      mermaid.initialize({ startOnLoad: false, theme });
+      try {
+        await mermaid.run({ nodes });
+        if (token === renderToken) fixContrastInDarkMode();
+      } finally {
+        if (token === renderToken) {
+          nodes.forEach((el) => { el.style.minHeight = ''; });
+        }
+      }
+    }
+
+    renderDiagrams();
+
+    let lastTheme = getMermaidTheme();
+    new MutationObserver(() => {
+      const nextTheme = getMermaidTheme();
+      if (nextTheme !== lastTheme) {
+        lastTheme = nextTheme;
+        renderDiagrams();
+      }
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
 </script>
