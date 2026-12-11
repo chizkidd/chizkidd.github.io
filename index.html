@@ -3,21 +3,32 @@ layout: default
 title: Home
 ---
 
-<div class="posts-page">
-  <h1 class="header-matched-heading">
-        Latest Blog Posts
-  </h1>
+<section class="home-intro">
+  <p>Notes on machine learning, reinforcement learning, and LLMs — plus interactive explorations and tools.</p>
+  <div class="home-intro-links">
+    <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.kaggle.com/{{ site.kaggle_username }}" target="_blank" rel="noopener noreferrer">Kaggle ↗</a>
+    <a href="https://chizkidd.github.io/ml-viz/" target="_blank" rel="noopener noreferrer">ml-viz ↗</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-row">
+    <h1 class="header-matched-heading">Recent Posts</h1>
+    <a class="section-all-link" href="{{ '/posts/' | relative_url }}">All {{ site.posts.size }} posts →</a>
+  </div>
   <ul class="posts">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-date">
-          {{ post.date | date: "%b %-d, %Y" }} •
-          {% include reading-time.html content=post.content %}
-        </span>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        <br>
-        {{ post.excerpt | truncatewords: 50 | markdownify }}
-      </li>
+    {% for post in site.posts limit:5 %}
+      {% include post-item.html post=post %}
     {% endfor %}
   </ul>
-</div>
+</section>
+
+<section class="home-section">
+  <div class="section-row">
+    <h2 class="header-matched-heading">Featured Projects</h2>
+    <a class="section-all-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
+  </div>
+  {% include project-showcase.html %}
+</section>

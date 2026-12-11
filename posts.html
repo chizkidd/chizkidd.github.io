@@ -1,23 +1,44 @@
 ---
 layout: default
-title: All Blog Posts
+title: Posts
 permalink: /posts/
+includelink: true
 ---
 
 <div class="posts-page">
-  <!-- <h1 class="page-heading" style="font-weight: bold; margin-bottom: 25px;">Latest Posts</h1> -->
-  <h1 class="header-matched-heading">
-        <!-- <i class="fas fa-pencil-alt"></i>  -->
-        Latest Blog Posts
-  </h1>
-  <ul class="posts">
+  <h1 class="header-matched-heading">All Posts</h1>
+
+  <div class="archive-toolbar">
+    <label class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="6"></circle>
+        <path d="m15 15 5 5"></path>
+      </svg>
+      <input id="writing-search" type="search" placeholder="Search posts…" aria-label="Search posts">
+    </label>
+    <span id="result-count" role="status" aria-live="polite">{{ site.posts.size }} posts</span>
+  </div>
+
+  <div class="topic-filters" role="group" aria-label="Filter by topic">
+    <button type="button" aria-pressed="true" data-filter="All">All</button>
+    <button type="button" aria-pressed="false" data-filter="Attention &amp; LLMs">Attention &amp; LLMs</button>
+    <button type="button" aria-pressed="false" data-filter="Reinforcement Learning">Reinforcement Learning</button>
+    <button type="button" aria-pressed="false" data-filter="Deep Learning &amp; Math">Deep Learning &amp; Math</button>
+    <button type="button" aria-pressed="false" data-filter="Speech &amp; Language">Speech &amp; Language</button>
+    <button type="button" aria-pressed="false" data-filter="Projects">Projects</button>
+    <button type="button" aria-pressed="false" data-filter="Essays">Essays</button>
+  </div>
+
+  <ul class="posts archive-list">
     {% for post in site.posts %}
-      <li>
-        <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        <br>
-        {{ post.excerpt | truncatewords: 50 | markdownify }}
-      </li>
+      {% include post-item.html post=post %}
     {% endfor %}
   </ul>
+
+  <div id="no-results" class="no-results" hidden>
+    <p>No matching posts found.</p>
+    <button type="button" id="reset-search">Clear filters →</button>
+  </div>
 </div>
+
+<script defer src="{{ '/assets/writing.js' | relative_url }}"></script>

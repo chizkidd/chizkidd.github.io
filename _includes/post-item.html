@@ -1,0 +1,11 @@
+{%- capture post_topic -%}{% include post-topic.html post=include.post %}{%- endcapture -%}
+{%- assign clean_topic = post_topic | strip -%}
+<li class="post-item" data-topic="{{ clean_topic | escape }}" data-search="{{ include.post.title | append: ' ' | append: clean_topic | append: ' ' | append: include.post.excerpt | strip_html | downcase | escape }}">
+  <span class="post-date">
+    {{ include.post.date | date: "%b %-d, %Y" }} •
+    {% include reading-time.html content=include.post.content %}
+    <span class="post-topic-tag">{{ clean_topic | escape }}</span>
+  </span>
+  <a class="post-link" href="{{ include.post.url | prepend: site.baseurl }}">{{ include.post.title }}</a>
+  <div class="post-excerpt">{{ include.post.excerpt | strip_html | truncatewords: 40 }}</div>
+</li>
