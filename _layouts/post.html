@@ -11,7 +11,22 @@ layout: default
       {% if page.meta %} • {{ page.meta }}{% endif %}
       • {% include reading-time.html content=content %}
     </p>
+    {% if page.tags != empty %}
+    <div class="post-header-tags">
+      {% for tag in page.tags %}
+        {% assign tag_param = tag | url_encode %}
+        <a class="post-topic-tag" href="{{ '/posts/?topic=' | append: tag_param | relative_url }}">{{ tag | escape }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
   </header>
+
+  {% if page.viz_url %}
+  <div class="post-viz-banner">
+    <span>Interactive companion available:</span>
+    <a href="{{ page.viz_url }}" target="_blank" rel="noopener noreferrer">Explore live in ml-viz ↗</a>
+  </div>
+  {% endif %}
 
   <article class="post-content">
   {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}

@@ -9,8 +9,12 @@
     {{ include.post.date | date: "%b %-d, %Y" }} •
     {% include reading-time.html content=include.post.content %}
     {%- for tag in post_tags -%}
-      <span class="post-topic-tag">{{ tag | escape }}</span>
+      {%- assign tag_param = tag | url_encode -%}
+      <a class="post-topic-tag" data-tag="{{ tag | escape }}" href="{{ '/posts/?topic=' | append: tag_param | relative_url }}">{{ tag | escape }}</a>
     {%- endfor -%}
+    {%- if include.post.viz_url -%}
+      <a class="post-viz-badge" href="{{ include.post.viz_url }}" target="_blank" rel="noopener noreferrer">Interactive ↗</a>
+    {%- endif -%}
   </span>
   <a class="post-link" href="{{ include.post.url | prepend: site.baseurl }}">{{ include.post.title }}</a>
   <div class="post-excerpt">{{ include.post.excerpt | strip_html | truncatewords: 40 }}</div>
