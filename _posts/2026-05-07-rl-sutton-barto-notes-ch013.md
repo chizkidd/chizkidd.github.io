@@ -3,6 +3,7 @@ layout: post
 comments: true
 title: "Policy Gradient Methods: REINFORCE, Actor-Critic, and the Policy Gradient Theorem (S&B Ch. 13)"
 tags: [Reinforcement Learning]
+viz_url: https://chizkidd.github.io/ml-viz/policy-gradients/
 excerpt: Notes on policy approximation and its advantages, the policy gradient theorem and its proof, REINFORCE (Monte Carlo policy gradient), REINFORCE with baseline, actor-critic methods, policy gradient for continuing problems, and policy parametrization for continuous actions.
 date: 2026-05-07
 mathjax: true

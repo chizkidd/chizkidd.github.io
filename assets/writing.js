@@ -190,7 +190,35 @@
       loadSearchIndex();
       update();
     });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (input.value) {
+          input.value = '';
+          update();
+        } else {
+          input.blur();
+        }
+      }
+    });
   }
+
+  document.addEventListener('keydown', function (e) {
+    if (!input || e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement.isContentEditable) return;
+    e.preventDefault();
+    input.focus();
+  });
+
+  document.querySelectorAll('.archive-list .post-topic-tag[data-tag]').forEach(function (pill) {
+    pill.addEventListener('click', function (e) {
+      e.preventDefault();
+      activeTopic = pill.dataset.tag || 'All';
+      update();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       activeTopic = btn.dataset.filter || 'All';
