@@ -1,8 +1,10 @@
 ---
 layout: default
 ---
+<div id="reading-progress" aria-hidden="true"></div>
+
 <div class="post">
- 
+
   <header class="post-header">
     <h1>{{ page.title }}</h1>
     <p class="meta">
@@ -28,9 +30,58 @@ layout: default
   </div>
   {% endif %}
 
+  {% if page.series %}
+  {% assign series_posts = site.posts | where: "series", page.series | reverse %}
+  {% if series_posts.size > 1 %}
+  <nav class="post-series" aria-label="Series navigation">
+    <div class="post-series-title">Series: {{ page.series | escape }} ({{ series_posts.size }} parts)</div>
+    <ol>
+      {% for sp in series_posts %}
+        <li>
+          {% if sp.url == page.url %}
+            <span aria-current="page">{{ sp.title }}</span>
+          {% else %}
+            <a href="{{ sp.url | relative_url }}">{{ sp.title }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+  {% endif %}
+
   <article class="post-content">
   {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
   </article>
+
+  {% if page.tags != empty %}
+    {% assign related_count = 0 %}
+    {% capture related_items %}
+      {% for other in site.posts %}
+        {% if other.url != page.url and related_count < 3 %}
+          {% assign shared = 0 %}
+          {% for t in page.tags %}
+            {% if other.tags contains t %}
+              {% assign shared = shared | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          {% if shared > 0 %}
+            {% assign related_count = related_count | plus: 1 %}
+            <li>
+              <a href="{{ other.url | relative_url }}">{{ other.title }}</a>
+              <span class="related-meta">{{ other.date | date: "%b %-d, %Y" }} • {% include reading-time.html content=other.content %}</span>
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% if related_count > 0 %}
+    <section class="related-posts" aria-label="Related posts">
+      <h2>Related Posts</h2>
+      <ul>{{ related_items }}</ul>
+    </section>
+    {% endif %}
+  {% endif %}
 
   {% if page.previous.url or page.next.url %}
   <nav class="post-nav" aria-label="Post navigation">
@@ -54,4 +105,4 @@ layout: default
 
 </div>
 
-<script defer src="{{ '/assets/post-ux.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/post-ux.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

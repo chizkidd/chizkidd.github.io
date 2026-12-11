@@ -3,6 +3,7 @@ layout: post
 comments: true
 title: "FlashAttention: Part 2"
 tags: [Attention, LLMs]
+series: FlashAttention
 excerpt: "Notes on the FlashAttention evolution: FA2 parallelism, FA3 on Hopper, FA4 on Blackwell, PyTorch integration, and the FA1-to-FA4 systems story."
 date: 2026-09-17
 mathjax: true

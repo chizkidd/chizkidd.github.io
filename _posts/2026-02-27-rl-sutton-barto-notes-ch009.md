@@ -3,6 +3,7 @@ layout: post
 comments: true
 title: "Value Function Approximation in RL: Tile Coding, Fourier Basis, and SGD (S&B Ch. 9)"
 tags: [Reinforcement Learning]
+series: Sutton & Barto RL
 excerpt: Notes on value-function approximation, the prediction objective (VE), stochastic gradient descent, linear methods, feature construction, ANNs, LSTD, memory-based and kernel-based approximation, and interest & emphasis.
 date: 2026-02-27
 mathjax: true
