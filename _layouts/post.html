@@ -17,7 +17,26 @@ layout: default
   {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
   </article>
 
+  {% if page.previous.url or page.next.url %}
+  <nav class="post-nav" aria-label="Post navigation">
+    <div class="post-nav-item post-nav-prev">
+      {% if page.previous.url %}
+        <span class="post-nav-label">← Older</span>
+        <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+      {% endif %}
+    </div>
+    <div class="post-nav-item post-nav-next">
+      {% if page.next.url %}
+        <span class="post-nav-label">Newer →</span>
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+
   {% include mathjax.html %}
   {% include comments.html %}
 
 </div>
+
+<script defer src="{{ '/assets/post-ux.js' | relative_url }}"></script>
