@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Why AI Voice Assistants Fail Tonal Languages: ASR Bias in Igbo"
+topic: Speech & Language
 excerpt: A small evaluation of tone preservation in facebook/omniASR-CTC-1B on Igbo. On tonal clips, 3 out of 4 expected tone and dot-below marks are missing from the transcription, and other clips gain marks that were not in the reference. The pattern is consistent with the model leaning on text priors rather than acoustic tone, but it is one speaker and 21 clips.
 date: 2026-03-04
 mathjax: true

@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Machine Learning Equations Cheat Sheet: From Entropy to Attention"
+topic: Deep Learning & Math
 excerpt: A reference guide to fundamental machine learning equations with correct implementations and clear explanations of how they connect to each other.
 date: 2025-05-30
 mathjax: true

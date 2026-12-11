@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Evaluating Tone Preservation in ASR: How Meta's omniASR Handles Igbo Diacritics"
+topic: Speech & Language
 excerpt: Controlled evaluation of omniASR-CTC-1B on Igbo using 21 designed samples. Counting dropped and added tone and dot-below marks per clip, tonal clips lose 75.5% of expected marks (clip-level bootstrap 95% CI [57.1%, 89.7%]) while other categories gain marks. A monotone control is suggestive of text-prior effects. Includes methodology, corrected metrics, code, and reproducibility guide.
 date: 2026-03-01
 mathjax: true

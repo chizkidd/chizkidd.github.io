@@ -6,7 +6,7 @@ Source for [Chizoba Obasi's blog](https://chizkidd.github.io/): posts on ML, DL,
 
 | Path | What it is |
 |---|---|
-| `_posts/` | Blog posts (Markdown). Front matter: `title`, `date`, `excerpt`, optional `topic` (overrides auto topic filter on `/posts/`), `mathjax: true`, `comments: true`, `image` (for link previews). |
+| `_posts/` | Blog posts (Markdown). Front matter: `title`, `topic` (used for `/posts/` filter pills; defaults to `Notes`), `date`, `excerpt`, optional `mathjax: true`, `comments: true`, `image` (for link previews). |
 | `index.html`, `posts.html`, `courses.html`, `projects.html`, `about.md` | Pages. A page with `includelink: true` shows up in the header menu (`about.md` is currently excluded in `_config.yml`). |
 | `_layouts/`, `_includes/` | Page templates and partials (header, footer, post list & topic classifier, featured project showcase, comments, MathJax, Mermaid, callouts, reading time, head tags). |
 | `css/theme.css` | Light and dark colour variables, shared by the blog, the header and the course landing pages. |

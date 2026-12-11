@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Eligibility Traces Explained: TD(λ), Sarsa(λ), and the λ-Return (S&B Ch. 12)"
+topic: Reinforcement Learning
 excerpt: Notes on the lambda-return and its variants - TD, n-step truncated, online, true online, Sarsa, Watkins's Q, Tree-Backup - dutch traces in MC learning, variable bootstrapping and discounting, off-policy traces with control variates, stable off-policy methods with traces, and implementation issues.
 date: 2026-03-13
 mathjax: true

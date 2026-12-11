@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Transformer Architecture Explained: Self-Attention, Encoders, and Decoders"
+topic: Attention & LLMs
 excerpt: Quick overview of the Transformer architecture covering tokenization, attention, multi-head attention, encoders, decoders, masked attention, and cross attention.
 date: 2026-04-17
 mathjax: true

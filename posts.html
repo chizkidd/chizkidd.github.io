@@ -19,14 +19,21 @@ includelink: true
     <span id="result-count" role="status" aria-live="polite">{{ site.posts.size }} posts</span>
   </div>
 
+  {% assign raw_topics = "" | split: "" %}
+  {% for post in site.posts %}
+    {% capture t %}{% include post-topic.html post=post %}{% endcapture %}
+    {% assign t_clean = t | strip %}
+    {% unless raw_topics contains t_clean %}
+      {% assign raw_topics = raw_topics | push: t_clean %}
+    {% endunless %}
+  {% endfor %}
+  {% assign sorted_topics = raw_topics | sort %}
+
   <div class="topic-filters" role="group" aria-label="Filter by topic">
     <button type="button" aria-pressed="true" data-filter="All">All</button>
-    <button type="button" aria-pressed="false" data-filter="Attention &amp; LLMs">Attention &amp; LLMs</button>
-    <button type="button" aria-pressed="false" data-filter="Reinforcement Learning">Reinforcement Learning</button>
-    <button type="button" aria-pressed="false" data-filter="Deep Learning &amp; Math">Deep Learning &amp; Math</button>
-    <button type="button" aria-pressed="false" data-filter="Speech &amp; Language">Speech &amp; Language</button>
-    <button type="button" aria-pressed="false" data-filter="Projects">Projects</button>
-    <button type="button" aria-pressed="false" data-filter="Essays">Essays</button>
+    {% for t in sorted_topics %}
+      <button type="button" aria-pressed="false" data-filter="{{ t | escape }}">{{ t | escape }}</button>
+    {% endfor %}
   </div>
 
   <ul class="posts archive-list">
