@@ -2,7 +2,7 @@
 layout: post
 comments: true
 title: "Model-Based RL Explained: Dyna-Q, MCTS, and Prioritized Sweeping (S&B Ch. 8)"
-topic: Reinforcement Learning
+tags: [Reinforcement Learning]
 excerpt: Notes on model-based RL, Dyna-Q, prioritized sweeping, trajectory sampling, RTDP, heuristic search, rollout algorithms, and Monte Carlo Tree Search.
 date: 2026-02-24
 mathjax: true

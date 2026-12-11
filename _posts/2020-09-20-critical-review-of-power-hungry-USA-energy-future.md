@@ -2,7 +2,7 @@
 layout: post
 comments: true
 title: "Why Natural Gas to Nuclear (N2N) Can't Solve America's Energy Problem: A Critical Review"
-topic: Essays
+tags: [Essays]
 excerpt:  | 
     A pre-COVID-19 critical review of Robert Bryce's "<u>Power Hungry: The Myths of 'Green' Energy and the Real Fuels of the Future.</u>"
 date: 2020-09-20

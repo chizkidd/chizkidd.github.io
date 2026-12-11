@@ -1,10 +1,16 @@
-{%- capture post_topic -%}{% include post-topic.html post=include.post %}{%- endcapture -%}
-{%- assign clean_topic = post_topic | strip -%}
-<li class="post-item" data-topic="{{ clean_topic | escape }}" data-search="{{ include.post.title | append: ' ' | append: clean_topic | append: ' ' | append: include.post.excerpt | strip_html | downcase | escape }}">
+{%- assign post_tags = include.post.tags -%}
+{%- if post_tags == empty and include.post.topic -%}
+  {%- assign post_tags = include.post.topic | split: "|" -%}
+{%- endif -%}
+{%- assign tags_joined = post_tags | join: "|" -%}
+{%- assign tags_search = post_tags | join: " " -%}
+<li class="post-item" data-tags="{{ tags_joined | escape }}" data-search="{{ include.post.title | append: ' ' | append: tags_search | append: ' ' | append: include.post.excerpt | strip_html | downcase | escape }}">
   <span class="post-date">
     {{ include.post.date | date: "%b %-d, %Y" }} •
     {% include reading-time.html content=include.post.content %}
-    <span class="post-topic-tag">{{ clean_topic | escape }}</span>
+    {%- for tag in post_tags -%}
+      <span class="post-topic-tag">{{ tag | escape }}</span>
+    {%- endfor -%}
   </span>
   <a class="post-link" href="{{ include.post.url | prepend: site.baseurl }}">{{ include.post.title }}</a>
   <div class="post-excerpt">{{ include.post.excerpt | strip_html | truncatewords: 40 }}</div>

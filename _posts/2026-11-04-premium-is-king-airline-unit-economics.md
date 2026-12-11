@@ -2,7 +2,7 @@
 layout: post
 comments: true
 title: "Premium Is King? A Simple Look at U.S. Airline Unit Economics"
-topic: Essays
+tags: [Essays]
 excerpt: A rabbit hole into CASM-ex, TRASM, and the unit economics of eight U.S. airlines. Why having the lowest operating costs doesn't necessarily mean having the best economics.
 date: 2026-11-04
 mathjax: true

@@ -2,7 +2,7 @@
 layout: post
 comments: true
 title: "The World Builder the AI Labs Haven't Called Yet"
-topic: Essays
+tags: [Essays]
 excerpt: A rabbit hole into Eiichiro Oda, world models and why the creator of One Piece might have something to say about internal logic continuity in generative AI.
 date: 2026-11-10
 mathjax: false

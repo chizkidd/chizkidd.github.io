@@ -77,7 +77,7 @@
       linkEl: linkEl,
       excerptEl: excerptEl,
       url: rawUrl,
-      topic: decodeHtml(el.dataset.topic || ''),
+      tags: decodeHtml(el.dataset.tags || '').split('|').filter(Boolean),
       titleText: linkEl ? linkEl.textContent : '',
       excerptText: excerptEl ? excerptEl.textContent : '',
       baseSearch: (el.dataset.search || '').toLowerCase(),
@@ -124,7 +124,7 @@
     var count = 0;
 
     entries.forEach(function (entry) {
-      var topicMatch = activeTopic === 'All' || entry.topic === activeTopic;
+      var topicMatch = activeTopic === 'All' || entry.tags.indexOf(activeTopic) !== -1;
       var haystack = entry.bodyLower ? (entry.baseSearch + ' ' + entry.bodyLower) : entry.baseSearch;
       var queryMatch = terms.every(function (term) { return haystack.indexOf(term) !== -1; });
       var visible = topicMatch && queryMatch;
