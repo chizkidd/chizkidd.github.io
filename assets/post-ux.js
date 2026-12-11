@@ -82,7 +82,16 @@
     wrapper.appendChild(btn);
   });
 
-  // 4. Hover '#' permalink anchors on h2/h3 headings with IDs
+  // 4. Wrap tables in a scrollable container so wide tables never squish columns
+  content.querySelectorAll('table').forEach(function (table) {
+    if (table.parentNode && table.parentNode.classList && table.parentNode.classList.contains('table-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  // 5. Hover '#' permalink anchors on h2/h3 headings with IDs
   headings.forEach(function (h) {
     if (h.querySelector('.heading-anchor')) return;
     var anchor = document.createElement('a');

@@ -378,18 +378,30 @@ a:visited { color: var(--link-visited); }
 
 /* --- TABLE STYLES --- */
 
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
 .post-content table {
   width: 100%;
   border-collapse: collapse;
   margin: 20px 0;
-  font-size: 15px;
+  font-size: 14px;
+}
+
+.table-wrap table {
+  margin: 0;
 }
 
 .post-content th, 
 .post-content td {
   border: 1px solid var(--border);
-  padding: 12px;
+  padding: 8px 10px;
   text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .post-content th {
