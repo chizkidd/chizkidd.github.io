@@ -1,0 +1,21 @@
+name: Site Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: Install Jekyll
+        run: gem install jekyll webrick
+      - name: Build site
+        run: bundle exec jekyll build -d _site || jekyll build -d _site
+      - name: Validate tags, search.json, and internal links
+        run: python3 scripts/check_site.py _site

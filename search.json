@@ -2,4 +2,4 @@
 layout: null
 sitemap: false
 ---
-[{% for post in site.posts %}{"url":{{ post.url | relative_url | jsonify }},"content":{{ post.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+[{% for post in site.posts %}{% assign no_pre = "" %}{% assign pre_parts = post.content | split: "<pre" %}{% for part in pre_parts %}{% if forloop.first %}{% assign no_pre = no_pre | append: part %}{% else %}{% assign after_pre = part | split: "</pre>" %}{% if after_pre.size > 1 %}{% assign no_pre = no_pre | append: " " | append: after_pre[1] %}{% endif %}{% endif %}{% endfor %}{% assign no_math = "" %}{% assign math_parts = no_pre | split: "$$" %}{% for mp in math_parts %}{% assign mod = forloop.index0 | modulo: 2 %}{% if mod == 0 %}{% assign no_math = no_math | append: " " | append: mp %}{% endif %}{% endfor %}{"url":{{ post.url | relative_url | jsonify }},"content":{{ no_math | strip_html | normalize_whitespace | truncate: 12000 | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

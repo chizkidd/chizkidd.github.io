@@ -1,9 +1,55 @@
-/* Subtle post reading-UX enhancements: copy-code buttons and heading anchor links */
+/* Post reading-UX enhancements: reading progress bar, auto-TOC, copy-code buttons, and heading anchors */
 (function () {
   var content = document.querySelector('.post-content');
   if (!content) return;
 
-  // 1. Copy button on fenced code blocks
+  // 1. Reading progress bar
+  var progressBar = document.getElementById('reading-progress');
+  if (progressBar) {
+    var ticking = false;
+    function updateProgress() {
+      ticking = false;
+      var rect = content.getBoundingClientRect();
+      var total = content.offsetHeight - window.innerHeight;
+      var pct = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      progressBar.style.transform = 'scaleX(' + pct + ')';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+    }, { passive: true });
+    updateProgress();
+  }
+
+  // 2. Auto-generated collapsible TOC for long posts without a manual Table of Contents
+  var headings = Array.prototype.slice.call(content.querySelectorAll('h2[id], h3[id]'));
+  var hasManualToc = headings.some(function (h) {
+    return /table of contents/i.test(h.textContent || '');
+  });
+  if (!hasManualToc && headings.length >= 10) {
+    var details = document.createElement('details');
+    details.className = 'auto-toc';
+    var summary = document.createElement('summary');
+    summary.textContent = 'On this page (' + headings.length + ' sections)';
+    details.appendChild(summary);
+
+    var list = document.createElement('ul');
+    headings.forEach(function (h) {
+      var li = document.createElement('li');
+      if (h.tagName === 'H3') li.className = 'auto-toc-sub';
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = (h.textContent || '').trim();
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    details.appendChild(list);
+    content.insertBefore(details, content.firstChild);
+  }
+
+  // 3. Copy button on fenced code blocks
   var blocks = content.querySelectorAll('pre');
   blocks.forEach(function (pre) {
     var code = pre.querySelector('code');
@@ -36,8 +82,7 @@
     wrapper.appendChild(btn);
   });
 
-  // 2. Hover '#' permalink anchors on h2/h3 headings with IDs
-  var headings = content.querySelectorAll('h2[id], h3[id]');
+  // 4. Hover '#' permalink anchors on h2/h3 headings with IDs
   headings.forEach(function (h) {
     if (h.querySelector('.heading-anchor')) return;
     var anchor = document.createElement('a');

@@ -3,6 +3,7 @@ layout: post
 comments: true
 title: "FlashAttention: Part 1"
 tags: [Attention, LLMs]
+series: FlashAttention
 viz_url: https://chizkidd.github.io/ml-viz/flashattention-tiling/
 excerpt: "Notes on an exact tiled-attention handbook: GPU memory traffic, online softmax, FlashAttention-1, and architectural compatibility (MHA/MQA/GQA)."
 date: 2026-09-13
