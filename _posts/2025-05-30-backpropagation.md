@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Backpropagation from Scratch: Chain Rule, Math, and Python Code"
+tags: [Deep Learning, Math]
 excerpt: A highly technical yet understandable exploration of backpropagation, detailing its mechanics, mathematical foundations, and practical applications, making it accessible to those with a basic understanding of calculus and machine learning.
 date: 2025-05-30
 mathjax: true

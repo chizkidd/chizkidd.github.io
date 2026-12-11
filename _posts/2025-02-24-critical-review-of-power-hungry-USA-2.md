@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "America's Energy Strategy After COVID-19: Natural Gas, Nuclear, and Renewables Reassessed"
+tags: [Essays]
 excerpt:  | 
     A post-COVID-19 critical review of Robert Bryce's "<u>Power Hungry: The Myths of 'Green' Energy and the Real Fuels of the Future.</u>" 
 date: 2025-02-24

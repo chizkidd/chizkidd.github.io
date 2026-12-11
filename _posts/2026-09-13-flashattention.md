@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "FlashAttention: Part 1"
+tags: [Attention, LLMs]
 excerpt: "Notes on an exact tiled-attention handbook: GPU memory traffic, online softmax, FlashAttention-1, and architectural compatibility (MHA/MQA/GQA)."
 date: 2026-09-13
 mathjax: true

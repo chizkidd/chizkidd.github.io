@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: "Neural Network Optimizers Compared: SGD, Adam, AdamW, and Muon"
+tags: [Deep Learning, Math]
 excerpt: From SGD to Muon, explore how each optimizer builds on its predecessors to solve gradient descent challenges in deep learning.
 date: 2026-01-22
 mathjax: true

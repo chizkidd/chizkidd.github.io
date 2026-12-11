@@ -19,14 +19,21 @@ includelink: true
     <span id="result-count" role="status" aria-live="polite">{{ site.posts.size }} posts</span>
   </div>
 
+  {% assign raw_tags = "" | split: "" %}
+  {% for post in site.posts %}
+    {% for tag in post.tags %}
+      {% unless raw_tags contains tag %}
+        {% assign raw_tags = raw_tags | push: tag %}
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+  {% assign sorted_tags = raw_tags | sort %}
+
   <div class="topic-filters" role="group" aria-label="Filter by topic">
     <button type="button" aria-pressed="true" data-filter="All">All</button>
-    <button type="button" aria-pressed="false" data-filter="Attention &amp; LLMs">Attention &amp; LLMs</button>
-    <button type="button" aria-pressed="false" data-filter="Reinforcement Learning">Reinforcement Learning</button>
-    <button type="button" aria-pressed="false" data-filter="Deep Learning &amp; Math">Deep Learning &amp; Math</button>
-    <button type="button" aria-pressed="false" data-filter="Speech &amp; Language">Speech &amp; Language</button>
-    <button type="button" aria-pressed="false" data-filter="Projects">Projects</button>
-    <button type="button" aria-pressed="false" data-filter="Essays">Essays</button>
+    {% for tag in sorted_tags %}
+      <button type="button" aria-pressed="false" data-filter="{{ tag | escape }}">{{ tag | escape }}</button>
+    {% endfor %}
   </div>
 
   <ul class="posts archive-list">
