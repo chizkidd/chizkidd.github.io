@@ -1,6 +1,6 @@
 # chizkidd.github.io
 
-Source for [my blog](https://chizkidd.github.io/): posts on ML, DL, RL and LLMs, plus course notebooks and projects. It is a [Jekyll](https://jekyllrb.com/) site served by GitHub Pages from `main`.
+Source for my [blog](https://chizkidd.github.io/): posts on ML, DL, RL and LLMs, plus course notebooks and projects. It is a [Jekyll](https://jekyllrb.com/) site served by GitHub Pages from `main`.
 
 ## Layout
 
