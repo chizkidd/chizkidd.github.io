@@ -24,7 +24,7 @@ Source for my [blog](https://chizkidd.github.io/): posts on ML, DL, RL and LLMs,
 The course repos are built by one shared workflow here, `.github/workflows/notebooks-site.yml`, with `scripts/build_course_index.py` and `assets/course-index.css` for the landing pages. Each course repo only has a small caller workflow and a `course.yml`.
 
 - Changes to the header, CSS or loader go live for every course site with the normal Pages build.
-- Changes to `notebooks-site.yml` or `scripts/**` trigger `redeploy-courses.yml`, which re-runs the deploy in all six repos. It needs the repo secret `COURSES_DEPLOY_TOKEN` (fine-grained token, Actions read/write on the six repos). `token-expiry-check.yml` opens an issue before that token expires.
+- Changes to `notebooks-site.yml` or `scripts/**` trigger `redeploy-courses.yml`, which re-runs the deploy in the repos. It needs the repo secret `COURSES_DEPLOY_TOKEN` (fine-grained token, Actions read/write on all the repos). `token-expiry-check.yml` opens an issue before that token expires.
 
 ## Run locally
 
