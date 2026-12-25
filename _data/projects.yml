@@ -114,9 +114,6 @@
     - name: Policy Gradients
       url: https://chizkidd.github.io/ml-viz/policy-gradients/
       text: Short Corridor, REINFORCE with a learned baseline, and online Actor-Critic against Monte Carlo.
-    - name: NBA MVP Ballot Box
-      url: /mvp-ballot-box/
-      text: Top five MVP vote-getters for every season from 1955-56 to 2025-26, with a guess-the-MVP game.
 
 - id: games-and-simulations
   title: Games and simulations
@@ -127,6 +124,9 @@
       links:
         - label: Methods and evaluation
           url: https://github.com/chizkidd/fergie-time-analytics
+    - name: NBA MVP Ballot Box
+      url: /mvp-ballot-box/
+      text: Top five MVP vote-getters for every season from 1955-56 to 2025-26, with a guess-the-MVP game.
     - name: Flappy Bird
       url: /flappybird-game/
       text: The classic, in the browser.
