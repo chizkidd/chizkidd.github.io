@@ -1,13 +1,11 @@
 <footer class="site-footer">
-  <div class="wrap footer-row">
-    <div class="footer-brand">
-      <span class="footer-title">{{ site.title }}</span>
-      <span class="footer-tagline">{{ site.description }}</span>
-    </div>
-    <div class="footer-links">
-      {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}
-      {% if site.kaggle_username %}<a href="https://www.kaggle.com/{{ site.kaggle_username }}" target="_blank" rel="noopener noreferrer">Kaggle ↗</a>{% endif %}
+  <div class="wrap">
+    <span>{{ site.title }}</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://huggingface.co/{{ site.huggingface_username }}">Hugging Face</a>
+      <a href="https://www.kaggle.com/{{ site.kaggle_username }}">Kaggle</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </div>
+    </nav>
   </div>
 </footer>

@@ -1,0 +1,13 @@
+{%- comment -%} Items without an image, one per row; a measured result goes on the right.
+    Data: _data/projects.yml or _data/courses.yml {%- endcomment -%}
+<ul class="items">
+  {% for i in include.items %}{% unless i.image %}
+  <li>
+    <div>
+      <a class="item-name" href="{{ i.url }}">{{ i.name }}</a>
+      <p>{{ i.text }}{% for l in i.links %} <a href="{{ l.url }}" aria-label="{{ l.label }}, {{ i.name | escape }}">{{ l.label }}</a>{% endfor %}</p>
+    </div>
+    {% if i.number %}<p class="result"><strong>{{ i.number }}</strong> {{ i.unit }}</p>{% endif %}
+  </li>
+  {% endunless %}{% endfor %}
+</ul>

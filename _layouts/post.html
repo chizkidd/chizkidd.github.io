@@ -8,10 +8,7 @@ layout: default
   <header class="post-header">
     <h1>{{ page.title }}</h1>
     <p class="meta">
-      {{ page.date | date: "%b %-d, %Y" }}
-      {% if page.author %} • {{ page.author }}{% endif %}
-      {% if page.meta %} • {{ page.meta }}{% endif %}
-      • {% include reading-time.html content=content %}
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% if page.author %}, {{ page.author }}{% endif %}{% if page.meta %}, {{ page.meta }}{% endif %}, {% include reading-time.html content=content %}
     </p>
     {% if page.tags != empty %}
     <div class="post-header-tags">
@@ -25,8 +22,7 @@ layout: default
 
   {% if page.viz_url %}
   <div class="post-viz-banner">
-    <span>Interactive companion available:</span>
-    <a href="{{ page.viz_url }}" target="_blank" rel="noopener noreferrer">Explore live in ml-viz ↗</a>
+    <a href="{{ page.viz_url }}">Interactive version of this post</a>
   </div>
   {% endif %}
 
@@ -69,7 +65,7 @@ layout: default
             {% assign related_count = related_count | plus: 1 %}
             <li>
               <a href="{{ other.url | relative_url }}">{{ other.title }}</a>
-              <span class="related-meta">{{ other.date | date: "%b %-d, %Y" }} • {% include reading-time.html content=other.content %}</span>
+              <span class="related-meta">{{ other.date | date: "%b %-d, %Y" }}, {% include reading-time.html content=other.content %}</span>
             </li>
           {% endif %}
         {% endif %}
@@ -77,7 +73,7 @@ layout: default
     {% endcapture %}
     {% if related_count > 0 %}
     <section class="related-posts" aria-label="Related posts">
-      <h2>Related Posts</h2>
+      <h2>Related posts</h2>
       <ul>{{ related_items }}</ul>
     </section>
     {% endif %}
@@ -87,13 +83,13 @@ layout: default
   <nav class="post-nav" aria-label="Post navigation">
     <div class="post-nav-item post-nav-prev">
       {% if page.previous.url %}
-        <span class="post-nav-label">← Older</span>
+        <span class="post-nav-label">Older</span>
         <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
       {% endif %}
     </div>
     <div class="post-nav-item post-nav-next">
       {% if page.next.url %}
-        <span class="post-nav-label">Newer →</span>
+        <span class="post-nav-label">Newer</span>
         <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
       {% endif %}
     </div>

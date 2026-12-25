@@ -5,17 +5,11 @@
 {%- assign tags_joined = post_tags | join: "|" -%}
 {%- assign tags_search = post_tags | join: " " -%}
 <li class="post-item" data-tags="{{ tags_joined | escape }}" data-search="{{ include.post.title | append: ' ' | append: tags_search | append: ' ' | append: include.post.excerpt | strip_html | downcase | escape }}">
-  <span class="post-date">
-    {{ include.post.date | date: "%b %-d, %Y" }} •
-    {% include reading-time.html content=include.post.content %}
-    {%- for tag in post_tags -%}
-      {%- assign tag_param = tag | url_encode -%}
-      <a class="post-topic-tag" data-tag="{{ tag | escape }}" href="{{ '/posts/?topic=' | append: tag_param | relative_url }}">{{ tag | escape }}</a>
-    {%- endfor -%}
-    {%- if include.post.viz_url -%}
-      <a class="post-viz-badge" href="{{ include.post.viz_url }}" target="_blank" rel="noopener noreferrer">Interactive ↗</a>
-    {%- endif -%}
-  </span>
   <a class="post-link" href="{{ include.post.url | prepend: site.baseurl }}">{{ include.post.title }}</a>
-  <div class="post-excerpt">{{ include.post.excerpt | strip_html | truncatewords: 40 }}</div>
+  <span class="post-date">{{ include.post.date | date: "%b %-d, %Y" }}, {% include reading-time.html content=include.post.content %}</span>
+  <p class="post-excerpt">{{ include.post.excerpt | strip_html | truncatewords: 40 }}</p>
+  <p class="post-tags">
+    {% for tag in post_tags %}{% assign tag_param = tag | url_encode %}<a class="post-topic-tag" data-tag="{{ tag | escape }}" href="{{ '/posts/?topic=' | append: tag_param | relative_url }}">{{ tag | escape }}</a>
+    {% endfor %}{% if include.post.viz_url %}<a href="{{ include.post.viz_url }}" aria-label="Interactive version, {{ include.post.title | escape }}">Interactive version</a>{% endif %}
+  </p>
 </li>

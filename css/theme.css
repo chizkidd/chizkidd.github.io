@@ -2,7 +2,7 @@
 :root {
   color-scheme: light;
   --bg: #f6f7f9;
-  --bg-content: #ffffff;
+  --bg-content: #f6f7f9;
   --text: #17202c;
   --text-body: #1f2937;
   --muted: #5a6576;
@@ -25,7 +25,7 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0f141b;
-  --bg-content: #161c25;
+  --bg-content: #0f141b;
   --text: #e3e8ef;
   --text-body: #cdd5df;
   --muted: #93a0b2;
