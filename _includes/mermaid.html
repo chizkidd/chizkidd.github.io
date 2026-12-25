@@ -1,8 +1,8 @@
 <script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-
   const nodes = Array.from(document.querySelectorAll('.mermaid'));
   if (nodes.length) {
+    // Loaded only on pages that have a diagram
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs');
     nodes.forEach((el) => {
       if (!el.dataset.mermaidSrc) el.dataset.mermaidSrc = el.innerHTML;
     });
@@ -42,7 +42,12 @@
         el.innerHTML = el.dataset.mermaidSrc;
       });
 
-      mermaid.initialize({ startOnLoad: false, theme });
+      mermaid.initialize({
+        startOnLoad: false,
+        theme,
+        // The stock dark label background is too light for its text (4.43:1)
+        themeVariables: theme === 'dark' ? { edgeLabelBackground: '#1b222d' } : {}
+      });
       try {
         await mermaid.run({ nodes });
         if (token === renderToken) fixContrastInDarkMode();

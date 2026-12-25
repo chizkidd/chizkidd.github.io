@@ -33,11 +33,11 @@
     });
     const style = document.createElement('style');
     style.textContent = `
-        #site-header-slot { min-height: 61px; }
+        #site-header-slot { min-height: 59px; }
         #course-footer {
             position: fixed; left: 0; right: 0; bottom: 0; height: 36px; z-index: 9998;
             background: var(--bg); border-top: 1px solid var(--border);
-            font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 300;
+            font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400;
         }
         #course-footer .wrap {
             max-width: 800px; margin: 0 auto; padding: 0 30px; height: 100%;
@@ -46,14 +46,14 @@
         #course-footer a { color: var(--muted) !important; text-decoration: none !important; }
         #course-footer a:hover { color: var(--text) !important; text-decoration: underline !important; }
         body.has-course-footer { padding-bottom: 36px; }
-        @media screen and (max-width: 600px) { #course-footer .wrap { padding: 0 12px; } }
+        @media screen and (max-width: 640px) { #course-footer .wrap { padding: 0 20px; } }
         @media print { #course-footer { display: none; } body.has-course-footer { padding-bottom: 0; } }
     `;
     document.head.appendChild(style);
 
     // 3. Header: fetched from the blog so it can never drift from the real one
     const FALLBACK = '<header class="site-header"><div class="wrap"><a class="site-title" href="' + BASE +
-        '/">Chizoba Obasi blog</a></div></header>';
+        '/">Chizoba\'s blog</a></div></header>';
 
     function wireThemeToggle(slot) {
         const btn = slot.querySelector('#theme-toggle');
@@ -85,6 +85,7 @@
         const slot = document.createElement('div');
         slot.id = 'site-header-slot';
         // Break out of any page padding (nbconvert pages) so the header spans the full width
+        document.body.style.margin = '0'; // nbconvert pages clip anything drawn over their body margin
         const cs = getComputedStyle(document.body);
         const out = function (side) { return -(parseFloat(cs['margin' + side]) + parseFloat(cs['padding' + side])) + 'px'; };
         slot.style.margin = out('Top') + ' ' + out('Right') + ' 0 ' + out('Left');
@@ -112,7 +113,7 @@
             wrap.className = 'wrap';
             const back = document.createElement('a');
             back.href = INDEX || BASE + '/';
-            back.textContent = '← Course index';
+            back.textContent = 'Course index';
             const repo = document.createElement('a');
             repo.href = 'https://github.com/' + REPO;
             repo.target = '_blank';

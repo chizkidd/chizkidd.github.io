@@ -1,0 +1,12 @@
+{%- comment -%} Items that have an image. Data: _data/projects.yml {%- endcomment -%}
+<ul class="cards">
+  {% for i in include.items %}{% if i.image %}
+  <li>
+    <a href="{{ i.url }}">
+      <img src="{{ i.image | relative_url }}" width="1200" height="760" alt="{{ i.alt | escape }}" loading="lazy" decoding="async">
+      <strong>{{ i.name }}</strong>
+    </a>
+    <p>{{ i.text }}{% for l in i.links %} <a href="{{ l.url }}" aria-label="{{ l.label }}, {{ i.name | escape }}">{{ l.label }}</a>{% endfor %}</p>
+  </li>
+  {% endif %}{% endfor %}
+</ul>

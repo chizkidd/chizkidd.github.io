@@ -1,0 +1,40 @@
+# Everything on /courses/. Add a course: three lines (name, url, text), plus optional links.
+
+- title: Course notebooks
+  id: courses
+  items:
+    - name: "Neural Networks: Zero to Hero"
+      url: /Karpathy-Neural-Networks-Zero-to-Hero/
+      text: Andrej Karpathy’s lectures and exercises, step by step from micrograd and makemore to GPT-2.
+    - name: Deep Learning for Computer Vision
+      url: https://github.com/chizkidd/EECS498-Deep-Learning-for-Computer-Vision
+      text: "Solutions to assignments A1 to A6 of Michigan’s EECS 498 by Justin Johnson: linear classifiers, CNNs, object detection, captioning, transformers and generative models."
+    - name: Fast.ai Deep Learning
+      url: /fastai/
+      text: Practical notebooks on computer vision, NLP, tabular models and recommendation, plus Stable Diffusion.
+    - name: Hugging Face Deep Reinforcement Learning
+      url: /huggingface-deep-RL-course/
+      text: Notebooks on Q-learning, Deep Q-Networks, policy gradients, actor-critic, PPO and multi-agent RL.
+
+- title: Books
+  id: books
+  items:
+    - name: "Reinforcement Learning: An Introduction"
+      url: /rl-sutton-barto-notes/
+      text: Notes on all 13 chapters of Sutton and Barto, second edition.
+      links:
+        - label: PDF
+          url: https://chizkidd.github.io/rl-sutton-barto-notes/rl-notes.pdf
+    - name: Neural Networks and Deep Learning
+      url: /mnielsen-neural-networks-and-deep-learning/
+      text: Notebooks for chapters 1, 3 and 5 of Michael Nielsen’s book. Ongoing.
+
+- title: Model implementations
+  id: implementations
+  items:
+    - name: Transformers from Scratch
+      url: /transformers-from-scratch/
+      text: The original encoder-decoder transformer, BERT and GPT-1, in annotated PyTorch notebooks.
+    - name: Deep Learning Models
+      url: /deep-learning-models/
+      text: CNNs and RNNs from LeNet to EfficientNet and seq2seq with attention, in PyTorch, with early versions in TensorFlow.

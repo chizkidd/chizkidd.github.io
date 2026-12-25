@@ -10,7 +10,7 @@
     {% assign page_url = site_root | append: page.url | replace: "index.html", "" %}
     {% assign raw_image = page.image | default: "/assets/images/og-default.png" %}
     {% assign page_image = raw_image %}{% unless page_image contains "://" %}{% assign page_image = site_root | append: page_image %}{% endunless %}
-    <title>{{ page_title }}</title>
+    <title>{{ page_title }}{% if page_title != site.title %} | {{ site.title }}{% endif %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ page_desc | escape }}">
     <link rel="canonical" href="{{ page_url }}">

@@ -2,10 +2,6 @@
 
   <div class="wrap">
 
-    <a class="rss-link" href="{{ "/feed.xml" | prepend: site.baseurl }}" aria-label="RSS feed" title="RSS feed">
-      <img src="{{ "/assets/rssicon.svg" | prepend: site.baseurl }}" width="40" height="40" alt="">
-    </a>
-
     <a class="site-title" href="{{ site.baseurl }}/">{{ site.title }}</a>
     <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -22,7 +18,7 @@
       </button>
       <div class="trigger" id="site-menu">
         {% for p in site.pages %}
-          {% if p.title and p.includelink %}<a class="page-link" href="{{ p.url | prepend: site.baseurl }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a>{% endif %}
+          {% if p.title and p.includelink %}<a class="page-link" href="{{ p.url | prepend: site.baseurl }}"{% if page.url == p.url %} aria-current="page"{% elsif page.layout == "post" and p.url == "/posts/" %} aria-current="true"{% endif %}>{{ p.title }}</a>{% endif %}
         {% endfor %}
       </div>
     </nav>

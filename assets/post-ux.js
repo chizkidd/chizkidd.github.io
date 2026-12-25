@@ -91,7 +91,25 @@
     wrap.appendChild(table);
   });
 
-  // 5. Hover '#' permalink anchors on h2/h3 headings with IDs
+  // 5. Code blocks and tables that scroll sideways can be reached and scrolled by keyboard
+  var scrollers = Array.prototype.slice.call(content.querySelectorAll('.code-block-wrap > pre, .table-wrap'));
+  function markScrollers() {
+    scrollers.forEach(function (el) {
+      if (el.scrollWidth > el.clientWidth) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'group');
+        el.setAttribute('aria-label', el.tagName === 'PRE' ? 'Code, scrolls sideways' : 'Table, scrolls sideways');
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    });
+  }
+  markScrollers();
+  if (window.ResizeObserver) new ResizeObserver(markScrollers).observe(content);
+
+  // 6. Hover '#' permalink anchors on h2/h3 headings with IDs
   headings.forEach(function (h) {
     if (h.querySelector('.heading-anchor')) return;
     var anchor = document.createElement('a');
@@ -102,7 +120,7 @@
     h.appendChild(anchor);
   });
 
-  // 6. Lightweight click-to-zoom image lightbox
+  // 7. Lightweight click-to-zoom image lightbox
   var imgs = Array.prototype.slice.call(content.querySelectorAll('img'));
   if (imgs.length) {
     var overlay = null;

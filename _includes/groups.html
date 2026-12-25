@@ -1,0 +1,9 @@
+{%- comment -%} All sections of a data file: projects.yml or courses.yml {%- endcomment -%}
+{% for g in include.groups %}
+<section id="{{ g.id }}">
+  {% include section-row.html title=g.title url=g.link.url label=g.link.label %}
+  {% assign with_image = g.items | where_exp: "i", "i.image" %}
+  {% if with_image.size > 0 %}{% include project-cards.html items=g.items %}{% endif %}
+  {% include item-list.html items=g.items %}
+</section>
+{% endfor %}
