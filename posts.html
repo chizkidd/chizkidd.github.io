@@ -3,11 +3,10 @@ layout: default
 title: Posts
 permalink: /posts/
 includelink: true
-description: "Notes and essays by Chizoba Obasi on deep learning, LLMs, reinforcement learning, speech and more."
 ---
 
 <div class="posts-page">
-  <header class="intro sm"><h1>Posts</h1></header>
+  <h1 class="header-matched-heading">All Posts</h1>
 
   <div class="archive-toolbar">
     <label class="search-field">
@@ -15,7 +14,7 @@ description: "Notes and essays by Chizoba Obasi on deep learning, LLMs, reinforc
         <circle cx="10" cy="10" r="6"></circle>
         <path d="m15 15 5 5"></path>
       </svg>
-      <input id="writing-search" type="search" placeholder="Search posts (press /)" aria-label="Search posts" data-search-url="{{ '/search.json' | relative_url }}">
+      <input id="writing-search" type="search" placeholder="Search posts… (press /)" aria-label="Search posts" data-search-url="{{ '/search.json' | relative_url }}">
     </label>
     <span id="result-count" role="status" aria-live="polite">{{ site.posts.size }} posts</span>
   </div>
@@ -37,7 +36,7 @@ description: "Notes and essays by Chizoba Obasi on deep learning, LLMs, reinforc
     {% endfor %}
   </div>
 
-  <ul class="archive-list">
+  <ul class="posts archive-list">
     {% for post in site.posts %}
       {% include post-item.html post=post %}
     {% endfor %}
@@ -45,7 +44,7 @@ description: "Notes and essays by Chizoba Obasi on deep learning, LLMs, reinforc
 
   <div id="no-results" class="no-results" hidden>
     <p>No matching posts found.</p>
-    <button type="button" id="reset-search">Clear filters</button>
+    <button type="button" id="reset-search">Clear filters →</button>
   </div>
 </div>
 

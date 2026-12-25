@@ -9,7 +9,7 @@ body {
   font-family: Helvetica, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--text);
   background-color: var(--bg);
   display: grid;
@@ -28,9 +28,9 @@ a:visited { color: var(--link-visited); }
 
 .header-matched-heading {
   color: var(--text);
-  font-size: 34px;
-  letter-spacing: -.8px;
-  font-weight: 500;
+  font-size: 32px;
+  letter-spacing: -1.2px;
+  font-weight: 400;
   line-height: 1.1;
   margin-top: 30px;
   margin-bottom: 25px;
@@ -39,10 +39,10 @@ a:visited { color: var(--link-visited); }
 .section-heading {
   font-size: 20px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--muted);
   border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
-  margin-top: 56px;
+  padding-bottom: 5px;
+  margin-top: 40px;
   margin-bottom: 15px;
 }
 
@@ -53,6 +53,6 @@ a:visited { color: var(--link-visited); }
 .site-footer p { font-size: 15px; letter-spacing: -.3px; color: var(--muted); text-align: center; }
 .site-footer .last-updated { margin-top: 10px; font-size: 13px; }
 
-@media screen and (max-width: 640px) {
-  .wrap { padding: 0 20px; }
+@media screen and (max-width: 600px) {
+  .wrap { padding: 0 12px; }
 }

@@ -3,9 +3,94 @@ layout: default
 title: Projects
 permalink: /projects/
 includelink: true
-description: "Paper reproductions, an LLM inference engine, a speech evaluation, tools and interactive explainers by Chizoba Obasi, with results and caveats."
 ---
 
-<header class="intro sm"><h1>Projects</h1></header>
+<div>
 
-{% include groups.html groups=site.data.projects %}
+    <h1 class="header-matched-heading">
+        Projects
+    </h1>
+
+    {% include project-showcase.html %}
+
+    <h2 style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;">Applications &amp; Tools</h2>
+    <ul class="home-nav-list">
+        <li>
+            <a href="https://nbview.org" target="_blank" rel="noopener noreferrer">nbview</a>
+            - Browser-based Jupyter notebook viewer and diff tool for GitHub repositories, gists, and direct URLs. No uploads or backend required.
+        </li>
+        <li>
+            <a href="https://test-inkcast.pages.dev/" target="_blank" rel="noopener noreferrer">Inkcast</a>
+            - Client-side, multi-voice audiobook player for EPUB, PDF, and HTML, with no account or backend. Your files stay on your device.
+        </li>
+        <li>
+            <a href="https://papertrail.streamlit.app" target="_blank" rel="noopener noreferrer">Paper-Trail</a>
+            - Evidence-grounded document Q&amp;A combining hybrid lexical and semantic retrieval, cross-encoder reranking, and answer verification.
+        </li>
+        <li>
+            <a href="https://alpharadar.pages.dev/" target="_blank" rel="noopener noreferrer">AlphaRadar</a>
+            - Financial research engine for screening and ranking potentially undervalued companies with asymmetric upside.
+        </li>
+    </ul>
+
+    <h2 style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;">Interactive Explorations</h2>
+    <ul class="home-nav-list">
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/inference-playground/" target="_blank" rel="noopener noreferrer">Inference Playground</a>
+            - Explore continuous batching, paged KV caching, and the decode roofline, with an engine-vs-vLLM benchmark comparison using Tesla T4 results from minivLLM.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/speculative-decoding/" target="_blank" rel="noopener noreferrer">Speculative Decoding &amp; Int8 Composition</a>
+            - Explore token-by-token draft, verify, and rollback, the exact speedup law, and real Tesla T4 benchmarks from mini-vllm Stages 6–11 showing why int8 and speculation fail to multiply.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/flashattention-tiling/" target="_blank" rel="noopener noreferrer">FlashAttention Tiling</a>
+            - Visualize tiled attention computation and online softmax, showing how FlashAttention avoids materializing the full attention matrix.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/moe-routing/" target="_blank" rel="noopener noreferrer">Mixture-of-Experts Routing &amp; Capacity</a>
+            - Visualize top-k token overflow in expert capacity buffers, compare router collapse against Switch aux loss and DeepSeek aux-loss-free bias, and explore active vs total serving memory.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/muon-optimizers/" target="_blank" rel="noopener noreferrer">Muon, MuonClip &amp; Matrix Orthogonalization</a>
+            - Watch quintic Newton-Schulz iterations snap gradient singular values toward 1 without an SVD, compare SGD/AdamW/Muon on ill-conditioned matrices, and cap QK logit spikes.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/igbo-tone-loss/" target="_blank" rel="noopener noreferrer">Igbo Tone-Loss Explorer</a>
+            - Explore how speech recognition handles Igbo tone diacritics across 21 annotated recordings, including clip-level error analysis and bootstrap uncertainty intervals.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/td-lambda/" target="_blank" rel="noopener noreferrer">TD(λ) and the Deadly Triad</a>
+            - Explore eligibility traces, λ parameter sweeps on the 19-state random walk, and Baird's counterexample with and without TDC.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/policy-gradients/" target="_blank" rel="noopener noreferrer">Policy Gradients, Baselines &amp; Actor-Critic</a>
+            - Explore Sutton &amp; Barto Ch. 13: why stochastic policies beat ε-greedy in the Short Corridor, how learned baselines slash REINFORCE variance, and online Actor-Critic vs Monte Carlo.
+        </li>
+        <li>
+            <a href="/mvp-ballot-box/">NBA MVP Ballot Box</a>
+            - Explore the top five MVP vote-getters across every NBA season from 1955-56 to 2025-26, with career heat maps, head-to-head comparisons, historical records, and a guess-the-MVP game.
+        </li>
+        <li>
+            All visualizations: <a href="https://chizkidd.github.io/ml-viz/" target="_blank" rel="noopener noreferrer">ml-viz</a>
+        </li>
+    </ul>
+    
+    <a id="games-and-simulations"></a>
+    <h2 style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;">Games &amp; Simulations</h2>
+    <ul class="home-nav-list">
+        <li>
+            <a href="https://fergie-time.pages.dev" target="_blank" rel="noopener noreferrer">Fergie Time</a>
+            - Interactive Premier League decision simulator using Monte Carlo simulations to evaluate tactical choices and their impact on expected points.
+        </li>
+        <li>
+            <a href="/flappybird-game/">Flappy Bird</a>
+            - Browser-based recreation of the classic Flappy Bird game.
+        </li>
+        <li>
+            <a href="/tetris-game/">Tetris</a>
+            - Browser-based implementation of the classic block-stacking puzzle game.
+        </li>
+    </ul>
+
+</div>

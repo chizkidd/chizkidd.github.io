@@ -2,30 +2,23 @@
 layout: default
 title: Home
 ---
-{%- assign papers = site.data.projects | where: "id", "papers" | first -%}
-{%- assign tools = site.data.projects | where: "id", "tools" | first -%}
 
-<header class="intro">
-  <h1>Interested in deep learning, reinforcement learning and inference engineering.</h1>
-  <p>Language models, diffusion, LLM inference, and how speech models handle Igbo.</p>
-</header>
-
-<section>
-  {% include section-row.html title=papers.title url="/projects/" label="All projects" %}
-  {% include item-list.html items=papers.items %}
-</section>
-
-<section>
-  {% include section-row.html title="Featured projects" %}
-  {% include project-cards.html items=tools.items %}
-</section>
-
-<section>
-  {% capture all_posts %}All {{ site.posts.size }} posts{% endcapture %}
-  {% include section-row.html title="Recent posts" url="/posts/" label=all_posts %}
-  <ul class="post-rows">
+<section class="home-section">
+  <div class="section-row">
+    <h1 class="header-matched-heading">Recent Posts</h1>
+    <a class="section-all-link" href="{{ '/posts/' | relative_url }}">All {{ site.posts.size }} posts →</a>
+  </div>
+  <ul class="posts">
     {% for post in site.posts limit:5 %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span>{{ post.date | date: "%b %-d, %Y" }}, {% include reading-time.html content=post.content %}</span></li>
+      {% include post-item.html post=post %}
     {% endfor %}
   </ul>
+</section>
+
+<section class="home-section">
+  <div class="section-row">
+    <h2 class="header-matched-heading">Featured Projects</h2>
+    <a class="section-all-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
+  </div>
+  {% include project-showcase.html %}
 </section>
