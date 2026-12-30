@@ -3,17 +3,11 @@ layout: default
 title: Home
 ---
 
-<section class="home-section">
-  <div class="section-row">
-    <h1 class="header-matched-heading">Recent Posts</h1>
-    <a class="section-all-link" href="{{ '/posts/' | relative_url }}">All {{ site.posts.size }} posts →</a>
-  </div>
-  <ul class="posts">
-    {% for post in site.posts limit:5 %}
-      {% include post-item.html post=post %}
-    {% endfor %}
-  </ul>
-</section>
+<header class="intro">
+  <h1>Interested in deep learning, reinforcement learning and inference engineering.</h1>
+  <p>Language models, diffusion, LLM inference, and speech systems for low-resource languages like Igbo.</p>
+  <p class="intro-links"><a href="https://github.com/{{ site.github_username }}">GitHub</a> <span aria-hidden="true">·</span> <a href="https://huggingface.co/{{ site.huggingface_username }}">Hugging Face</a></p>
+</header>
 
 <section class="home-section">
   <div class="section-row">
@@ -21,4 +15,16 @@ title: Home
     <a class="section-all-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
   </div>
   {% include project-showcase.html %}
+</section>
+
+<section class="home-section">
+  <div class="section-row">
+    <h2 class="header-matched-heading">Recent Posts</h2>
+    <a class="section-all-link" href="{{ '/posts/' | relative_url }}">All {{ site.posts.size }} posts →</a>
+  </div>
+  <ul class="posts">
+    {% for post in site.posts limit:5 %}
+      {% include post-item.html post=post %}
+    {% endfor %}
+  </ul>
 </section>
