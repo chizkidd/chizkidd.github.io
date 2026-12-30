@@ -13,7 +13,7 @@ includelink: true
 
     {% include project-showcase.html %}
 
-    <h2 style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;">Applications &amp; Tools</h2>
+    <h2 id="applications-and-tools" style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;"><a class="section-anchor" href="#applications-and-tools">Applications &amp; Tools</a></h2>
     <ul class="home-nav-list">
         <li>
             <a href="https://nbview.org" target="_blank" rel="noopener noreferrer">nbview</a>
@@ -33,11 +33,11 @@ includelink: true
         </li>
     </ul>
 
-    <h2 style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;">Interactive Explorations</h2>
+    <h2 id="interactive-explorations" style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;"><a class="section-anchor" href="#interactive-explorations">Interactive Explorations</a></h2>
     <ul class="home-nav-list">
         <li>
             <a href="https://chizkidd.github.io/ml-viz/inference-playground/" target="_blank" rel="noopener noreferrer">Inference Playground</a>
-            - Explore continuous batching, paged KV caching, and the decode roofline, with an engine-vs-vLLM benchmark comparison using Tesla T4 results from minivLLM.
+            - Explore continuous batching, paged KV caching, and the decode roofline, with an engine-vs-vLLM benchmark comparison using Tesla T4 results from mini-vllm.
         </li>
         <li>
             <a href="https://chizkidd.github.io/ml-viz/speculative-decoding/" target="_blank" rel="noopener noreferrer">Speculative Decoding &amp; Int8 Composition</a>
@@ -45,7 +45,23 @@ includelink: true
         </li>
         <li>
             <a href="https://chizkidd.github.io/ml-viz/flashattention-tiling/" target="_blank" rel="noopener noreferrer">FlashAttention Tiling</a>
-            - Visualize tiled attention computation and online softmax, showing how FlashAttention avoids materializing the full attention matrix.
+            - Step through tiled attention and online softmax, showing how FlashAttention avoids materializing the full attention matrix.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/diffusion-sampling/" target="_blank" rel="noopener noreferrer">Diffusion Sampling: DDPM vs DDIM</a>
+            - Send the same noise through both samplers, change step count, spacing and guidance, and compare with FID measured on a CIFAR-10 model trained from scratch.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/gpt2-lab/" target="_blank" rel="noopener noreferrer">GPT-2 Lab</a>
+            - Follow a 124M GPT-2 trained on TinyStories from its first guesses to finished stories, sample from a tiny word-counting model, and see where the parameters are.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/qlora/" target="_blank" rel="noopener noreferrer">QLoRA: Fine-tuning in 4 Bits</a>
+            - Explore 4-bit rounding and low-rank updates, count what fits on a GPU, and see where a real Llama 3.2 3B run stopped learning and started memorising.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/masked-autoencoder/" target="_blank" rel="noopener noreferrer">Masked Autoencoders</a>
+            - Hide 10% to 90% of an image, compare what a ViT-B fills in with a simple average of nearby pixels, and see whether pretraining paid off.
         </li>
         <li>
             <a href="https://chizkidd.github.io/ml-viz/moe-routing/" target="_blank" rel="noopener noreferrer">Mixture-of-Experts Routing &amp; Capacity</a>
@@ -57,7 +73,11 @@ includelink: true
         </li>
         <li>
             <a href="https://chizkidd.github.io/ml-viz/igbo-tone-loss/" target="_blank" rel="noopener noreferrer">Igbo Tone-Loss Explorer</a>
-            - Explore how speech recognition handles Igbo tone diacritics across 21 annotated recordings, including clip-level error analysis and bootstrap uncertainty intervals.
+            - Listen to 21 single-speaker recordings and see what speech recognition does to Igbo tone marks, with clip-level error analysis and exact resample checks.
+        </li>
+        <li>
+            <a href="https://chizkidd.github.io/ml-viz/tone-marks-in-text/" target="_blank" rel="noopener noreferrer">How Tone Marks Break Text</a>
+            - See how the same marked Igbo letter can be stored four ways, how a search misses words, and how tokenizers lose the marks on Igbo and Yoruba.
         </li>
         <li>
             <a href="https://chizkidd.github.io/ml-viz/td-lambda/" target="_blank" rel="noopener noreferrer">TD(λ) and the Deadly Triad</a>
@@ -72,8 +92,7 @@ includelink: true
         </li>
     </ul>
     
-    <a id="games-and-simulations"></a>
-    <h2 style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;">Games &amp; Simulations</h2>
+    <h2 id="games-and-simulations" style="font-size: 1.2em; font-weight: 400; color: var(--muted); margin-top: 1.5em;"><a class="section-anchor" href="#games-and-simulations">Games &amp; Simulations</a></h2>
     <ul class="home-nav-list">
         <li>
             <a href="https://fergie-time.pages.dev" target="_blank" rel="noopener noreferrer">Fergie Time</a>
