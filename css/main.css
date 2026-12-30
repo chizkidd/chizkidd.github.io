@@ -413,6 +413,8 @@ a:visited { color: var(--link-visited); }
   background-color: var(--table-stripe);
 }
 
+.section-anchor, .section-anchor:visited { color: inherit; }
+
 /* Home intro */
 .intro { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
 .intro h1 { font-size: 22px; line-height: 1.35; letter-spacing: -0.4px; text-wrap: balance; color: var(--text); }
